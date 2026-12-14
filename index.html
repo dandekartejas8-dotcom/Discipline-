@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080808">
+  <meta name="description" content="DISCIPLIN — Build your discipline, one day at a time.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <title>DISCIPLIN</title>
+  <style>
+    :root{color-scheme:dark;--bg:#080808;--panel:#121212;--panel2:#191919;--line:#292929;--muted:#8b8b8b;--white:#f4f4f4;--green:#55d98b;--red:#ff626c;--gold:#c9ad78}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:15px/1.45 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+    button,input{font:inherit}button{cursor:pointer}.app{max-width:760px;margin:auto;padding:20px 16px 100px}
+    header{display:flex;align-items:center;gap:12px;padding:8px 0 22px;border-bottom:1px solid var(--line)}
+    .logo{width:48px;height:48px;border:1px solid #454545;border-radius:14px;display:grid;place-items:center;font-size:24px;font-weight:800;letter-spacing:-2px;background:linear-gradient(145deg,#202020,#090909)}
+    .brand{font-weight:800;letter-spacing:3px;font-size:20px}.tag{font-size:10px;letter-spacing:2px;color:var(--muted)}
+    .spacer{flex:1}.iconbtn,.tab,.ghost{background:transparent;border:1px solid var(--line);color:var(--white);border-radius:12px;padding:10px 12px}
+    .datebar{display:flex;justify-content:space-between;align-items:center;margin:22px 0 12px}.eyebrow{font-size:11px;letter-spacing:2px;color:var(--muted);font-weight:700}
+    h1{font-size:25px;margin:4px 0 0;letter-spacing:-.6px}.date{font-size:12px;color:var(--muted)}
+    .tabs{display:flex;gap:8px;overflow:auto;padding:4px 0 14px}.tab{white-space:nowrap;font-size:12px;color:#aaa}.tab.active{background:#eee;color:#111;border-color:#eee;font-weight:700}
+    .section{margin-top:18px}.sectionhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+    h2{font-size:13px;letter-spacing:1.8px;margin:0}.muted{color:var(--muted)}.small{font-size:12px}
+    .card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:15px;margin-bottom:10px}
+    .task{display:flex;align-items:center;gap:12px}.task+.task{border-top:1px solid #252525;margin-top:12px;padding-top:12px}
+    .taskname{flex:1;min-width:0}.taskname strong{display:block;font-size:14px;font-weight:600;overflow-wrap:anywhere}.taskname small{color:var(--muted)}
+    .status{width:34px;height:34px;border-radius:11px;border:1px solid #3a3a3a;background:#171717;color:#aaa;font-weight:800}
+    .status.done{color:var(--green);border-color:#245b3c;background:#10251a}.status.missed{color:var(--red);border-color:#633039;background:#2a1417}
+    .addrow{display:flex;gap:8px;margin-top:10px}.field{min-width:0;flex:1;background:#0c0c0c;border:1px solid #343434;border-radius:12px;padding:12px;color:white;outline:none}.field:focus{border-color:#888}
+    .primary{background:#eee;color:#111;border:0;border-radius:12px;padding:11px 15px;font-weight:750}.secondary{background:#1d1d1d;color:#eee;border:1px solid #383838;border-radius:12px;padding:10px 13px}
+    .habitgrid{display:grid;grid-template-columns:1fr;gap:9px}.habit{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px}
+    .habit .hname{flex:1;font-weight:600}.habit .streak{font-size:11px;color:var(--muted)}.habit .status{flex-shrink:0}
+    .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.stat{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:14px}.stat b{font-size:25px;display:block;margin-top:5px}.stat span{font-size:10px;color:var(--muted);letter-spacing:1.2px}
+    .barlist{display:grid;gap:12px}.barrow{display:grid;grid-template-columns:105px 1fr 38px;gap:8px;align-items:center;font-size:12px}.track{height:8px;border-radius:9px;background:#292929;overflow:hidden}.fill{height:100%;background:var(--green);border-radius:9px}
+    .week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.daycell{background:#171717;border:1px solid #303030;border-radius:10px;text-align:center;padding:9px 2px;font-size:11px}.daycell b{display:block;font-size:15px;margin-top:4px}.daycell.good{border-color:#285c3e}.daycell.bad{border-color:#65323a}
+    .empty{color:var(--muted);font-size:13px;text-align:center;padding:18px}.hidden{display:none!important}
+    nav{position:fixed;bottom:0;left:0;right:0;background:#0b0b0bf2;backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;justify-content:center;gap:5px;padding:10px 8px calc(10px + env(safe-area-inset-bottom));z-index:5}
+    nav button{flex:1;max-width:180px;border:0;background:transparent;color:#888;padding:8px 4px;border-radius:10px;font-size:11px}nav button.active{color:#fff;background:#1b1b1b}
+    .modal{position:fixed;inset:0;background:#000b;display:grid;place-items:end center;z-index:10;padding:14px}.modalbox{width:min(100%,520px);background:#151515;border:1px solid #393939;border-radius:20px;padding:18px}.modalbox h3{margin:0 0 12px}
+    .modalactions{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}.notice{border:1px solid #343434;background:#111;border-radius:12px;padding:12px;color:#aaa;font-size:12px;margin-top:14px}
+    canvas{width:100%;height:190px;display:block}.weeknav{display:flex;gap:8px;align-items:center}
+    @media(min-width:600px){.habitgrid{grid-template-columns:1fr 1fr}.app{padding-top:28px}.stats{grid-template-columns:repeat(4,1fr)}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="logo">D.</div>
+    <div><div class="brand">DISCIPLIN</div><div class="tag">BUILD YOUR DISCIPLINE</div></div>
+    <div class="spacer"></div><button class="iconbtn" id="reminderBtn" aria-label="Reminders">♧</button>
+  </header>
+
+  <div class="datebar"><div><div class="eyebrow">YOUR PERSONAL SYSTEM</div><h1 id="greeting">Daily discipline.</h1></div><div class="date" id="todayDate"></div></div>
+  <div class="tabs" id="topTabs">
+    <button class="tab active" data-view="today">Today</button><button class="tab" data-view="history">Yesterday & history</button>
+    <button class="tab" data-view="upcoming">Upcoming</button><button class="tab" data-view="progress">Progress</button>
+  </div>
+
+  <main>
+    <section id="todayView">
+      <div class="section">
+        <div class="sectionhead"><h2>DAILY ACTIVITIES</h2><span class="small muted" id="taskCount">0 / 0 DONE</span></div>
+        <div class="card" id="taskList"></div>
+        <div class="addrow"><input class="field" id="taskInput" placeholder="Write a task for today…" maxlength="90"><button class="primary" id="addTask">Add</button></div>
+      </div>
+      <div class="section">
+        <div class="sectionhead"><h2>MY HABITS</h2><span class="small muted" id="habitCount">0 HABITS</span></div>
+        <div class="habitgrid" id="habitList"></div>
+        <div class="addrow"><input class="field" id="habitInput" placeholder="Add your own habit…" maxlength="45"><button class="primary" id="addHabit">+ Add</button></div>
+        <div class="notice">Tap ○ to mark a habit complete. Tap ✓ again to undo. Any unmarked habit is recorded as missed when the day ends. You can add as many habits as you want.</div>
+      </div>
+    </section>
+
+    <section id="historyView" class="hidden">
+      <div class="sectionhead"><h2>PAST ACTIVITIES</h2><span class="small muted">DAILY RECORD</span></div>
+      <div id="historyList"></div>
+    </section>
+
+    <section id="upcomingView" class="hidden">
+      <div class="sectionhead"><h2>UPCOMING ACTIVITIES</h2><span class="small muted">NEXT 2 DAYS</span></div>
+      <div class="card"><div class="muted small">Plan ahead. Add tasks for tomorrow or the day after.</div></div>
+      <div id="futureList"></div>
+      <div class="addrow"><input class="field" id="futureInput" placeholder="Upcoming task…" maxlength="90"><button class="primary" id="addFuture">Add</button></div>
+    </section>
+
+    <section id="progressView" class="hidden">
+      <div class="stats">
+        <div class="stat"><span>THIS WEEK</span><b id="weekRate">0%</b></div>
+        <div class="stat"><span>THIS MONTH</span><b id="monthRate">0%</b></div>
+        <div class="stat"><span>BEST CONSISTENCY</span><b id="bestHabit">—</b></div>
+        <div class="stat"><span>NEEDS ATTENTION</span><b id="weakHabit">—</b></div>
+      </div>
+      <div class="section card"><div class="sectionhead"><h2>WEEKLY PROGRESS</h2><span class="small muted">LAST 7 DAYS</span></div><div class="week" id="weekGrid"></div></div>
+      <div class="section card"><div class="sectionhead"><h2>MONTHLY PROGRESS</h2><span class="small muted" id="monthLabel"></span></div><canvas id="monthChart" width="700" height="230"></canvas></div>
+      <div class="section card"><div class="sectionhead"><h2>HABIT CONSISTENCY</h2><span class="small muted">COMPLETION RATE</span></div><div class="barlist" id="habitBars"></div></div>
+    </section>
+  </main>
+  <div class="notice">Private by design: your entries stay on this device in this browser. Add this app to your Home Screen for an app-like experience.</div>
+</div>
+
+<nav>
+  <button class="active" data-view="today">◷<br>Today</button>
+  <button data-view="history">▤<br>History</button>
+  <button data-view="upcoming">＋<br>Plan</button>
+  <button data-view="progress">▥<br>Insights</button>
+</nav>
+
+<div class="modal hidden" id="reminderModal">
+  <div class="modalbox">
+    <h3>Daily reminder</h3>
+    <p class="small muted">Choose a time. Notifications work when permission is granted and the app/browser supports them. Browser reminders are not guaranteed if the device restricts background activity.</p>
+    <input type="time" class="field" id="reminderTime" value="19:00">
+    <div class="modalactions"><button class="secondary" id="closeReminder">Cancel</button><button class="primary" id="saveReminder">Enable</button></div>
+    <div class="notice" id="reminderStatus">No reminder set.</div>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
